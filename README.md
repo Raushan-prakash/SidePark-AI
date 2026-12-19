@@ -1,88 +1,90 @@
-SidePark AI 🚗
+# SidePark AI 🚗
 
-Discover. Share. Park.
+**Discover. Share. Park.**
 
-SidePark AI is an AI-powered smart parking discovery and sharing platform designed to make urban parking easier and more accessible.
+SidePark AI is an AI-powered smart parking discovery and sharing platform for urban India. It connects drivers who need parking with owners who want to share their unused spaces. The first target city is **Nagpur, Maharashtra**.
 
-It connects drivers looking for parking spaces with parking owners who want to share their unused parking spaces.
+## 🌟 Features
 
-🌟 Key Features
+- **Smart Parking Discovery**: find parking spaces across Nagpur with filters for price, vehicle type, covered parking and availability.
+- **Interactive Map**: browse listings on a Leaflet + OpenStreetMap map.
+- **SidePark Share**: owners can list and manage their unused parking spaces.
+- **Booking & Reservations**: time-slot booking, conflict checks, per-hour and per-day pricing with a daily cap.
+- **AI Parking Assistant**: Gemini-powered chat that understands English, Hindi and Hinglish, and searches parking in natural language.
+- **Admin Dashboard**: user moderation, listing approval, analytics, CSV exports and activity logs.
+- **Notifications**: in-app updates for booking activity.
 
-- Smart Parking Discovery: Find available parking spaces in Nagpur.
-- Interactive Map: Explore parking locations using Leaflet and OpenStreetMap.
-- SidePark Share: Allows parking owners to list and manage unused parking spaces.
-- User Authentication: Secure login and registration using Firebase Authentication.
-- Booking & Reservations: Parking booking, availability management, and reservation tracking.
-- AI Parking Assistant: Gemini-powered conversational assistance and natural-language parking search.
-- Admin Dashboard: Manage users, parking listings, bookings, analytics, and platform activity.
-- Notifications: In-app updates for important booking activities.
+> 💳 **Payments are simulated.** This project uses a demo payment flow and does not process real money.
 
-🛠️ Technology Stack
+## 🛠️ Tech Stack
 
-Category| Technologies
-Frontend| React, TypeScript, Vite
-Backend| Node.js, Express
-Database| Firebase Cloud Firestore
-Authentication| Firebase Authentication
-AI Integration| Google Gemini API
-Maps| Leaflet, OpenStreetMap
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Node.js, Express |
+| Database & Auth | Firebase Cloud Firestore, Firebase Authentication |
+| AI | Google Gemini API |
+| Maps | Leaflet, OpenStreetMap |
 
-🏗️ Platform Modules
+## 🏗️ Modules
 
-1. Driver Module
-2. Parking Owner Module
-3. Booking and Reservation Module
-4. AI Assistant Module
-5. Admin Management Module
-6. Analytics and Reporting Module
+1. Driver module
+2. Parking owner module
+3. Booking and reservation module
+4. AI assistant module
+5. Admin management module
+6. Analytics and reporting module
 
-📍 Initial Target Location
+## 🚀 Getting Started
 
-Nagpur, Maharashtra, India.
+### Prerequisites
+- Node.js 20+
+- A Firebase project (Authentication + Firestore enabled)
+- A Gemini API key
 
-🔐 Security
-
-- Server-side API key handling.
-- Firebase Authentication.
-- Role-based access control.
-- Firestore security rules.
-- Protected parking access information.
-
-Never expose API keys, service account credentials, or private environment variables in the repository.
-
-💳 Payment Disclaimer
-
-The current project uses a simulated payment workflow for demonstration purposes. It does not process real financial transactions.
-
-🚀 Getting Started
-
-Prerequisites
-
-- Node.js
-- npm
-- Firebase project
-- Gemini API key
-
-Installation
-
+### Setup
+```bash
 git clone https://github.com/Raushan-prakash/SidePark-AI.git
 cd SidePark-AI
 npm install
+```
 
-Configure the required environment variables locally. Never commit real API keys or credentials.
+Create a local `.env` file (never commit it) using `.env.example` as a template:
 
-Start the development server:
+```
+GEMINI_API_KEY=your_gemini_api_key
+```
 
+Add your own Firebase web configuration locally (see `src/firebase/client.ts`). The config file is listed in `.gitignore` and must not be committed.
+
+### Run
+```bash
 npm run dev
+```
 
-Refer to the project configuration for additional setup requirements.
+### Deploy Firebase rules
+```bash
+firebase deploy --only firestore:rules,storage
+```
 
-🎯 Project Objective
+## 🔐 Security
 
-SidePark AI aims to reduce parking search difficulties, improve parking-space utilization, and create opportunities for parking owners to share their unused spaces.
+- API keys are read on the server from environment variables and are never exposed to the browser.
+- Firebase Authentication with role-based access (driver, owner, admin).
+- Firestore and Storage security rules protect user, listing and booking data.
+- Admin routes require a verified Firebase ID token.
+- **Never commit** `.env`, Firebase config files, service account keys or any credentials.
 
-👨‍💻 Project
+Found a vulnerability? Please open a private security advisory on GitHub instead of a public issue.
 
-SidePark AI — Discover. Share. Park.
+## 🎯 Objective
 
-Built with React, TypeScript, Firebase, Express, and Google Gemini AI.
+Reduce parking search time, improve utilization of unused parking spaces, and give owners a way to earn from them.
+
+## 📄 License
+
+All rights reserved. Contact the author for permission before reuse.
+
+## 👨‍💻 Author
+
+**Raushan Prakash**: [GitHub](https://github.com/Raushan-prakash)
